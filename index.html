@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NUR — Know Yourself at a Cellular Level</title>
+  <meta name="description" content="Nur is a precision health device and AI that tracks your cortisol, glucose, and inflammation biomarkers — and tells you exactly what to do about them." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --charcoal: #1a1a1a;
+      --charcoal-mid: #222222;
+      --charcoal-light: #2e2e2e;
+      --gold: #C9A84C;
+      --gold-light: #d9bc72;
+      --white: #ffffff;
+      --grey: #999999;
+      --section-gap: 120px;
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--charcoal);
+      color: var(--white);
+      line-height: 1.6;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      padding: 24px 48px;
+      display: flex; justify-content: space-between; align-items: center;
+      transition: background 0.3s ease, backdrop-filter 0.3s ease;
+    }
+    nav.scrolled {
+      background: rgba(26,26,26,0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(201,168,76,0.12);
+    }
+    .nav-logo { font-size: 22px; font-weight: 700; letter-spacing: 0.25em; color: var(--white); text-decoration: none; }
+    .nav-logo span { color: var(--gold); }
+    .nav-cta {
+      background: var(--gold); color: var(--charcoal);
+      padding: 10px 24px; border-radius: 100px;
+      font-size: 14px; font-weight: 600; text-decoration: none;
+      letter-spacing: 0.02em; transition: all 0.2s ease;
+    }
+    .nav-cta:hover { background: var(--gold-light); transform: translateY(-1px); }
+    #hero {
+      min-height: 100vh; display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      text-align: center; padding: 120px 24px 80px;
+      position: relative; overflow: hidden;
+    }
+    .hero-glow {
+      position: absolute; inset: 0; z-index: 0;
+      background: radial-gradient(ellipse 80% 60% at 50% 50%, rgba(201,168,76,0.07) 0%, transparent 70%);
+    }
+    .hero-rings {
+      position: absolute; inset: 0; z-index: 0;
+      display: flex; align-items: center; justify-content: center;
+      pointer-events: none;
+    }
+    .hero-rings svg { width: min(680px,95vw); height: min(680px,95vw); opacity: 0.13; }
+    .hero-content { position: relative; z-index: 1; max-width: 780px; }
+    .hero-eyebrow {
+      font-size: 11px; font-weight: 600; letter-spacing: 0.2em;
+      color: var(--gold); text-transform: uppercase; margin-bottom: 28px;
+    }
+    h1 {
+      font-size: clamp(38px, 6vw, 70px); font-weight: 700;
+      line-height: 1.08; letter-spacing: -0.025em; margin-bottom: 28px;
+    }
+    h1 em { font-style: normal; color: var(--gold); }
+    .hero-sub {
+      font-size: clamp(16px, 2vw, 19px); font-weight: 300;
+      color: rgba(255,255,255,0.6); max-width: 500px;
+      margin: 0 auto 48px; line-height: 1.75;
+    }
+    .btn-primary {
+      display: inline-block; background: var(--gold); color: var(--charcoal);
+      padding: 16px 40px; border-radius: 100px; font-size: 16px;
+      font-weight: 600; text-decoration: none; letter-spacing: 0.02em;
+      transition: all 0.25s ease; border: none; cursor: pointer;
+    }
+    .btn-primary:hover {
+      background: var(--gold-light); transform: translateY(-2px);
+      box-shadow: 0 12px 40px rgba(201,168,76,0.3);
+    }
+    .hero-proof {
+      margin-top: 28px; font-size: 13px;
+      color: rgba(255,255,255,0.35); letter-spacing: 0.03em;
+    }
+    .hero-proof span { color: var(--gold); font-weight: 500; }
+    .scroll-hint {
+      position: absolute; bottom: 40px; left: 50%; transform: translateX(-50%);
+      color: rgba(255,255,255,0.2); z-index: 1;
+      animation: bob 2s ease-in-out infinite;
+    }
+    @keyframes bob {
+      0%,100% { transform: translateX(-50%) translateY(0); }
+      50% { transform: translateX(-50%) translateY(7px); }
+    }
+    section { padding: var(--section-gap) 24px; }
+    .container { max-width: 1080px; margin: 0 auto; }
+    .section-label {
+      display: block; font-size: 11px; font-weight: 600;
+      letter-spacing: 0.2em; color: var(--gold); text-transform: uppercase; margin-bottom: 20px;
+    }
+    h2 { font-size: clamp(28px, 4vw, 50px); font-weight: 700; line-height: 1.12; letter-spacing: -0.02em; }
+    #problem { background: var(--charcoal-mid); border-top: 1px solid rgba(255,255,255,0.05); border-bottom: 1px solid rgba(255,255,255,0.05); }
+    .problem-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+    .problem-left p { margin-top: 20px; color: rgba(255,255,255,0.45); font-size: 16px; line-height: 1.75; font-weight: 300; }
+    .problem-cards { display: flex; flex-direction: column; gap: 18px; }
+    .problem-card {
+      background: var(--charcoal-light); border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 16px; padding: 28px; display: flex; gap: 20px;
+      align-items: flex-start; transition: border-color 0.3s ease;
+    }
+    .problem-card:hover { border-color: rgba(201,168,76,0.22); }
+    .p-icon { font-size: 26px; flex-shrink: 0; line-height: 1; margin-top: 2px; }
+    .problem-card h3 { font-size: 15px; font-weight: 600; margin-bottom: 6px; letter-spacing: -0.01em; }
+    .problem-card p { font-size: 14px; color: rgba(255,255,255,0.4); line-height: 1.6; }
+    #solution { background: var(--charcoal); }
+    .sol-header { text-align: center; margin-bottom: 72px; }
+    .sol-header h2 em { font-style: normal; color: var(--gold); }
+    .sol-header p { margin-top: 16px; font-size: 17px; color: rgba(255,255,255,0.45); max-width: 480px; margin-left: auto; margin-right: auto; font-weight: 300; }
+    .features-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 20px; }
+    .feature-card {
+      background: var(--charcoal-mid); border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 20px; padding: 40px 32px; transition: transform 0.3s ease, border-color 0.3s ease;
+    }
+    .feature-card:hover { transform: translateY(-4px); border-color: rgba(201,168,76,0.18); }
+    .f-icon {
+      width: 52px; height: 52px; background: rgba(201,168,76,0.1);
+      border-radius: 14px; display: flex; align-items: center;
+      justify-content: center; font-size: 22px; margin-bottom: 24px;
+    }
+    .feature-card h3 { font-size: 17px; font-weight: 600; margin-bottom: 12px; letter-spacing: -0.01em; }
+    .feature-card p { font-size: 14px; color: rgba(255,255,255,0.42); line-height: 1.7; }
+    #how { background: var(--charcoal-mid); border-top: 1px solid rgba(255,255,255,0.05); border-bottom: 1px solid rgba(255,255,255,0.05); }
+    .how-header { text-align: center; margin-bottom: 80px; }
+    .how-header p { margin-top: 16px; font-size: 16px; color: rgba(255,255,255,0.4); font-weight: 300; }
+    .steps { display: grid; grid-template-columns: repeat(3,1fr); gap: 0; position: relative; }
+    .steps::before {
+      content: ''; position: absolute; top: 36px;
+      left: calc(16.66% + 24px); right: calc(16.66% + 24px);
+      height: 1px; background: rgba(201,168,76,0.35); z-index: 0;
+    }
+    .step { text-align: center; padding: 0 32px; position: relative; z-index: 1; }
+    .step-num {
+      width: 72px; height: 72px; border: 1.5px solid var(--gold);
+      border-radius: 50%; display: flex; align-items: center; justify-content: center;
+      font-size: 13px; font-weight: 700; color: var(--gold); letter-spacing: 0.05em;
+      margin: 0 auto 28px; background: var(--charcoal-mid);
+    }
+    .step h3 { font-size: 22px; font-weight: 700; margin-bottom: 10px; letter-spacing: -0.01em; }
+    .step h3 small {
+      color: var(--gold); display: block; font-size: 10px; font-weight: 600;
+      letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 4px;
+    }
+    .step p { font-size: 14px; color: rgba(255,255,255,0.42); line-height: 1.7; max-width: 210px; margin: 0 auto; }
+    #waitlist { background: var(--charcoal); text-align: center; }
+    .wl-inner { max-width: 560px; margin: 0 auto; }
+    .wl-badge {
+      display: inline-block; background: rgba(201,168,76,0.1); color: var(--gold);
+      font-size: 11px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase;
+      padding: 6px 16px; border-radius: 100px; margin-bottom: 28px;
+      border: 1px solid rgba(201,168,76,0.2);
+    }
+    #waitlist h2 em { font-style: normal; color: var(--gold); }
+    .wl-sub { font-size: 17px; color: rgba(255,255,255,0.45); margin: 16px 0 44px; font-weight: 300; line-height: 1.65; }
+    .wl-form { display: flex; gap: 10px; max-width: 440px; margin: 0 auto 20px; }
+    .wl-form input[type="email"] {
+      flex: 1; background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.12); border-radius: 100px;
+      padding: 15px 22px; font-size: 15px; font-family: inherit;
+      color: var(--white); outline: none; transition: border-color 0.2s ease;
+    }
+    .wl-form input::placeholder { color: rgba(255,255,255,0.28); }
+    .wl-form input:focus { border-color: rgba(201,168,76,0.5); }
+    .wl-form button {
+      background: var(--gold); color: var(--charcoal); border: none;
+      padding: 15px 26px; border-radius: 100px; font-size: 15px;
+      font-weight: 600; font-family: inherit; cursor: pointer;
+      white-space: nowrap; transition: all 0.2s ease;
+    }
+    .wl-form button:hover { background: var(--gold-light); transform: translateY(-1px); box-shadow: 0 8px 24px rgba(201,168,76,0.25); }
+    .wl-proof { font-size: 13px; color: rgba(255,255,255,0.32); margin-bottom: 10px; }
+    .wl-proof strong { color: rgba(255,255,255,0.6); }
+    .wl-offer { font-size: 13px; color: var(--gold); font-weight: 500; }
+    footer { background: var(--charcoal-mid); border-top: 1px solid rgba(255,255,255,0.06); padding: 44px 24px; }
+    .footer-inner {
+      max-width: 1080px; margin: 0 auto;
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 20px;
+    }
+    .footer-logo { font-size: 20px; font-weight: 700; letter-spacing: 0.25em; color: var(--white); }
+    .footer-logo span { color: var(--gold); }
+    .footer-info { text-align: center; color: rgba(255,255,255,0.28); font-size: 13px; line-height: 1.9; }
+    .footer-info a { color: rgba(255,255,255,0.28); text-decoration: none; transition: color 0.2s; }
+    .footer-info a:hover { color: var(--gold); }
+    .footer-copy { font-size: 13px; color: rgba(255,255,255,0.2); }
+    .fade-up { opacity: 0; transform: translateY(28px); transition: opacity 0.65s ease, transform 0.65s ease; }
+    .fade-up.visible { opacity: 1; transform: translateY(0); }
+    .d1 { transition-delay: 0.1s; } .d2 { transition-delay: 0.2s; }
+    .d3 { transition-delay: 0.3s; } .d4 { transition-delay: 0.4s; }
+    @media (max-width: 860px) {
+      :root { --section-gap: 80px; }
+      nav { padding: 20px 24px; }
+      .problem-inner { grid-template-columns: 1fr; gap: 48px; }
+      .features-grid { grid-template-columns: 1fr; gap: 14px; }
+      .steps { grid-template-columns: 1fr; gap: 40px; }
+      .steps::before { display: none; }
+      .step { padding: 0; }
+    }
+    @media (max-width: 560px) {
+      nav .nav-cta { display: none; }
+      .wl-form { flex-direction: column; }
+      .wl-form button { padding: 15px; }
+      .footer-inner { flex-direction: column; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+<nav id="navbar">
+  <a href="#hero" class="nav-logo">NUR<span>·</span></a>
+  <a href="#waitlist" class="nav-cta">Join the Waitlist</a>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-glow"></div>
+  <div class="hero-rings">
+    <svg viewBox="0 0 680 680" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="340" cy="340" r="270" stroke="#C9A84C" stroke-width="0.8"/>
+      <circle cx="340" cy="340" r="195" stroke="#C9A84C" stroke-width="0.8"/>
+      <circle cx="340" cy="340" r="120" stroke="#C9A84C" stroke-width="0.8"/>
+      <circle cx="340" cy="340" r="60"  stroke="#C9A84C" stroke-width="0.8"/>
+      <circle cx="340" cy="340" r="330" stroke="#C9A84C" stroke-width="0.4"/>
+      <circle cx="340" cy="10"  r="3.5" fill="#C9A84C" opacity="0.8"/>
+      <circle cx="610" cy="200" r="3.5" fill="#C9A84C" opacity="0.8"/>
+      <circle cx="610" cy="480" r="3.5" fill="#C9A84C" opacity="0.8"/>
+      <circle cx="340" cy="670" r="3.5" fill="#C9A84C" opacity="0.8"/>
+      <circle cx="70"  cy="480" r="3.5" fill="#C9A84C" opacity="0.8"/>
+      <circle cx="70"  cy="200" r="3.5" fill="#C9A84C" opacity="0.8"/>
+      <line x1="340" y1="140" x2="340" y2="540" stroke="#C9A84C" stroke-width="0.4" stroke-dasharray="3 9"/>
+      <line x1="140" y1="340" x2="540" y2="340" stroke="#C9A84C" stroke-width="0.4" stroke-dasharray="3 9"/>
+    </svg>
+  </div>
+
+  <div class="hero-content">
+    <p class="hero-eyebrow fade-up">Precision Health Intelligence</p>
+    <h1 class="fade-up d1">Your body has been<br>talking. It's time to<br><em>listen.</em></h1>
+    <p class="hero-sub fade-up d2">Nur tracks your cortisol, glucose, and inflammation at home — and delivers a personalised AI health brief every week.</p>
+    <a href="#waitlist" class="btn-primary fade-up d3">Join the Waitlist</a>
+    <p class="hero-proof fade-up d4"><span>500+</span> health-conscious professionals already waiting</p>
+  </div>
+
+  <div class="scroll-hint">
+    <svg width="18" height="26" viewBox="0 0 18 26" fill="none">
+      <rect x="1" y="1" width="16" height="24" rx="8" stroke="currentColor" stroke-width="1.5"/>
+      <rect x="8" y="6" width="2" height="6" rx="1" fill="currentColor"/>
+    </svg>
+  </div>
+</section>
+
+<!-- PROBLEM -->
+<section id="problem">
+  <div class="container">
+    <div class="problem-inner">
+      <div class="problem-left fade-up">
+        <span class="section-label">The Problem</span>
+        <h2>You're running on empty — and you don't even know it.</h2>
+        <p>Modern health advice is designed for the average person. But you're not average. Your biology is unique, your stress is invisible, and generic advice is failing you.</p>
+      </div>
+      <div class="problem-cards">
+        <div class="problem-card fade-up d1">
+          <div class="p-icon">🔥</div>
+          <div>
+            <h3>Stress is invisible until it breaks you</h3>
+            <p>Cortisol dysregulation silently degrades your energy, sleep, and focus — long before burnout hits.</p>
+          </div>
+        </div>
+        <div class="problem-card fade-up d2">
+          <div class="p-icon">🎯</div>
+          <div>
+            <h3>Generic health advice ignores your biology</h3>
+            <p>One-size-fits-all wellness plans are built on population averages — not your unique biochemistry.</p>
+          </div>
+        </div>
+        <div class="problem-card fade-up d3">
+          <div class="p-icon">⏱</div>
+          <div>
+            <h3>By the time symptoms appear, the damage is done</h3>
+            <p>Conventional medicine looks at you when something is already wrong. Nur sees the signal before the noise.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SOLUTION -->
+<section id="solution">
+  <div class="container">
+    <div class="sol-header fade-up">
+      <span class="section-label">The Solution</span>
+      <h2>Nur sees what <em>you can't.</em></h2>
+      <p>A home diagnostic device and AI that work together — continuously, intelligently, silently.</p>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card fade-up d1">
+        <div class="f-icon">🧬</div>
+        <h3>Biomarker testing at home</h3>
+        <p>Track cortisol, glucose, and inflammation markers from your own home — no clinics, no waiting rooms, no delays.</p>
+      </div>
+      <div class="feature-card fade-up d2">
+        <div class="f-icon">🤖</div>
+        <h3>AI that interprets and advises</h3>
+        <p>Nur doesn't just show you numbers. It reads the patterns, correlates your results, and tells you exactly what to do.</p>
+      </div>
+      <div class="feature-card fade-up d3">
+        <div class="f-icon">📋</div>
+        <h3>Your weekly health brief</h3>
+        <p>Every week, a personalised protocol — sleep, nutrition, movement, stress — calibrated to your biomarker profile.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section id="how">
+  <div class="container">
+    <div class="how-header fade-up">
+      <span class="section-label">How It Works</span>
+      <h2>Three steps.<br>Total clarity.</h2>
+      <p>Nur fits into your life — not the other way around.</p>
+    </div>
+    <div class="steps">
+      <div class="step fade-up d1">
+        <div class="step-num">01</div>
+        <h3><small>Step One</small>Test</h3>
+        <p>60 seconds at home. A single fingertip sample captures your core biomarkers.</p>
+      </div>
+      <div class="step fade-up d2">
+        <div class="step-num">02</div>
+        <h3><small>Step Two</small>Analyse</h3>
+        <p>Nur's AI processes your results instantly — cross-referencing patterns, trends, and your history.</p>
+      </div>
+      <div class="step fade-up d3">
+        <div class="step-num">03</div>
+        <h3><small>Step Three</small>Act</h3>
+        <p>Your personalised weekly protocol lands on your phone. Clear actions. No guesswork. Just clarity.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WAITLIST -->
+<section id="waitlist">
+  <div class="container">
+    <div class="wl-inner">
+      <div class="wl-badge fade-up">Early Access</div>
+      <h2 class="fade-up d1">Be first to <em>know yourself.</em></h2>
+      <p class="wl-sub fade-up d2">Join the waitlist for early access to Nur.<br>Founding members get 40% off for life.</p>
+      <form
+        class="wl-form fade-up d3"
+        name="nur-waitlist"
+        method="POST"
+        data-netlify="true"
+        netlify-honeypot="bot-field"
+      >
+        <input type="hidden" name="form-name" value="nur-waitlist" />
+        <input type="hidden" name="bot-field" />
+        <input type="email" name="email" placeholder="your@email.com" required autocomplete="email" />
+        <button type="submit">Join</button>
+      </form>
+      <p class="wl-proof fade-up d4">Joined by <strong>500+ people</strong> across London and beyond</p>
+      <p class="wl-offer fade-up d4">✦ Founding members get 40% off for life</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-logo">NUR<span>·</span></div>
+    <div class="footer-info">
+      <a href="https://nur.app">nur.app</a>&nbsp;·&nbsp;Built in London 🇬🇧<br>
+      <a href="#">Privacy Policy</a>
+    </div>
+    <div class="footer-copy">© 2026 Nur Health Ltd.</div>
+  </div>
+</footer>
+
+<script>
+  // Sticky nav
+  const nav = document.getElementById('navbar');
+  window.addEventListener('scroll', () => nav.classList.toggle('scrolled', window.scrollY > 60), { passive: true });
+
+  // Fade-in on scroll
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
+  }, { threshold: 0.1, rootMargin: '0px 0px -30px 0px' });
+  document.querySelectorAll('.fade-up').forEach(el => obs.observe(el));
+
+  // Hero fires immediately
+  document.querySelectorAll('#hero .fade-up').forEach((el, i) => setTimeout(() => el.classList.add('visible'), 80 + i * 130));
+</script>
+</body>
+</html>
